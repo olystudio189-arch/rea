@@ -1,0 +1,14 @@
+{
+  "name": "oliveira-wedding-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": { "dev": "vite --port 1420", "build": "vite build" },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "react": "^18",
+    "react-dom": "^18"
+  },
+  "devDependencies": { "@vitejs/plugin-react": "^4", "typescript": "^5", "vite": "^5", "@types/react": "^18", "@types/react-dom": "^18" }
+}
