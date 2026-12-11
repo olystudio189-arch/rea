@@ -77,3 +77,18 @@ mod tests {
         assert!(!s.contains("xmp:Rating=\"1\""));
     }
 }
+
+/// Lê estrelas/rótulo/flag de um sidecar existente (para mostrar marcas de sessões anteriores).
+pub fn read_decision(raw: &Path) -> Option<Decision> {
+    let x = std::fs::read_to_string(sidecar_path(raw)).ok()?;
+    let get = |name: &str| -> Option<String> {
+        let n = format!("{name}=\"");
+        let s = x.find(&n)? + n.len();
+        Some(x[s..s + x[s..].find('"')?].to_string())
+    };
+    Some(Decision {
+        rating: get("xmp:Rating").and_then(|v| v.parse().ok()),
+        label: get("xmp:Label"),
+        pick: get("xmpDM:pick").and_then(|v| v.parse().ok()),
+    })
+}
