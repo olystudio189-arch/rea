@@ -14,10 +14,15 @@ fn thumbnail(path: String) -> Result<String, String> {
     Ok(format!("data:image/jpeg;base64,{}", base64::engine::general_purpose::STANDARD.encode(jpg)))
 }
 
+#[tauri::command]
+fn save_decision(path: String, rating: Option<u8>, label: Option<String>, pick: Option<i8>) -> Result<(), String> {
+    ow_core::xmp::write_decision(Path::new(&path), &ow_core::xmp::Decision { rating, label, pick }).map_err(|e| e.to_string())
+}
+
 fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![scan_folder, thumbnail])
+        .invoke_handler(tauri::generate_handler![scan_folder, thumbnail, save_decision])
         .run(tauri::generate_context!())
         .expect("erro ao iniciar");
 }

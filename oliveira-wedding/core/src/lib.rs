@@ -1,4 +1,5 @@
 //! Núcleo do Oliveira Wedding: leitura de ARW (JPEG embutido) e listagem de pasta.
+pub mod xmp;
 use rawler::decoders::RawDecodeParams;
 use rawler::rawsource::RawSource;
 use rayon::prelude::*;
