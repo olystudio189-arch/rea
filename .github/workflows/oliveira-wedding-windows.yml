@@ -1,0 +1,27 @@
+name: Oliveira Wedding (Windows)
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-9ma689]
+    paths: ["oliveira-wedding/**", ".github/workflows/oliveira-wedding-windows.yml"]
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults: { run: { working-directory: oliveira-wedding } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: "oliveira-wedding" }
+      - run: npm --prefix ui install
+      - run: cargo install tauri-cli --version "^2" --locked
+      - run: cargo tauri icon ../app-icon.png
+        working-directory: oliveira-wedding/src-tauri
+      - run: cargo tauri build --no-bundle
+        working-directory: oliveira-wedding/src-tauri
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OliveiraWedding-windows
+          path: oliveira-wedding/target/release/oliveira-wedding.exe
