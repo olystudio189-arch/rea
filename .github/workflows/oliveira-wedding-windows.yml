@@ -15,7 +15,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with: { workspaces: "oliveira-wedding" }
-      - run: npm --prefix ui install
+      - run: npm install
+        working-directory: oliveira-wedding/ui
       - run: cargo install tauri-cli --version "^2" --locked
       - run: cargo tauri icon ../app-icon.png
         working-directory: oliveira-wedding/src-tauri
